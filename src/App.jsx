@@ -2,11 +2,7 @@ import { useEffect } from 'react'
 import Navbar from './components/Navbar'
 import Hero from './components/Hero'
 import About from './components/About'
-import Collections from './components/Collections'
-import LookBuilder from './components/LookBuilder'
-import WeddingTimeline from './components/WeddingTimeline'
-import Locations from './components/Locations'
-import Testimonials from './components/Testimonials'
+import DressSearch from './components/DressSearch'
 import ContactForm from './components/ContactForm'
 import Footer from './components/Footer'
 
@@ -28,11 +24,7 @@ export default function App() {
       <Navbar />
       <Hero />
       <About />
-      <Collections />
-      <LookBuilder />
-      <WeddingTimeline />
-      <Locations />
-      <Testimonials />
+      <DressSearch />
       <ContactForm />
       <Footer />
     </div>

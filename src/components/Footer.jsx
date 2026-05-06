@@ -83,7 +83,7 @@ export default function Footer() {
             Built with <Heart size={12} className="text-rose-gold" /> for Ambreen's Attire
           </p>
           <p className="text-white/30 text-sm">
-            Demo website designed by Midgrove Designs • Brampton, ON
+            Demo website designed by Subsyte • Brampton, ON
           </p>
         </div>
       </div>

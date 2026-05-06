@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Sparkles, Palette, Scissors, Heart, ChevronDown, ChevronUp } from 'lucide-react'
+import { Sparkles, Palette, Scissors, Heart, ChevronDown, ChevronUp, ArrowLeft } from 'lucide-react'
 
 export default function LookBuilder() {
   const [selectedElements, setSelectedElements] = useState({
@@ -8,6 +8,9 @@ export default function LookBuilder() {
     color: null,
     embellishment: null
   })
+
+  // Show back link when on standalone page
+  const isStandalone = window.location.pathname.includes('look-builder')
   const [showResult, setShowResult] = useState(false)
 
   const options = {
@@ -50,7 +53,17 @@ export default function LookBuilder() {
   const allSelected = Object.values(selectedElements).every(v => v !== null)
 
   return (
-    <section id="look-builder" className="py-24 md:py-32 bg-white relative overflow-hidden">
+    <>
+      {isStandalone && (
+        <div className="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-gold-pale/20">
+          <div className="max-w-7xl mx-auto px-6 py-3">
+            <a href="/" className="inline-flex items-center gap-2 text-warm-black/60 hover:text-gold transition-colors text-sm font-medium">
+              <ArrowLeft size={16} /> Back to Home
+            </a>
+          </div>
+        </div>
+      )}
+    <section id="look-builder" className={`py-24 md:py-32 bg-white relative overflow-hidden ${isStandalone ? 'pt-16' : ''}`}>
       {/* Background decoration */}
       <div className="absolute top-0 right-0 w-96 h-96 rounded-full bg-gold-pale/20 blur-3xl"></div>
       <div className="absolute bottom-0 left-0 w-72 h-72 rounded-full bg-burgundy/5 blur-3xl"></div>
@@ -183,5 +196,6 @@ export default function LookBuilder() {
         </div>
       </div>
     </section>
+    </>
   )
 }

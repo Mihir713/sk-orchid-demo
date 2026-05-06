@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ambreen's Attire — Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      body {
+        font-family: 'Inter', sans-serif;
+        background: #FFF8F0;
+        color: #1C1C1C;
+        min-height: 100vh;
+      }
+      .header {
+        background: #fff;
+        border-bottom: 2px solid #F5E6C8;
+        padding: 16px 24px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        position: sticky;
+        top: 0;
+        z-index: 50;
+      }
+      .logo-sm { font-family: 'Playfair Display', serif; font-size: 1.1rem; font-weight: 700; color: #1C1C1C; }
+      .header-right { display: flex; align-items: center; gap: 16px; }
+      .greeting { font-size: 0.85rem; color: #B8860B; }
+      .btn-text { background: none; border: none; cursor: pointer; font-size: 0.85rem; color: #999; transition: color 0.2s; }
+      .btn-text:hover { color: #c0392b; }
+
+      .container { max-width: 900px; margin: 0 auto; padding: 32px 24px 64px; }
+      .heading { display: flex; align-items: center; justify-content: space-between; margin-bottom: 24px; flex-wrap: wrap; gap: 12px; }
+      .heading h2 { font-family: 'Playfair Display', serif; font-size: 1.5rem; }
+      .btn-gold {
+        padding: 10px 24px; border: none; border-radius: 10px; cursor: pointer;
+        background: linear-gradient(135deg, #B8860B 0%, #B76E79 50%, #D4A853 100%);
+        color: #fff; font-weight: 600; font-size: 0.9rem; transition: box-shadow 0.2s;
+      }
+      .btn-gold:hover { box-shadow: 0 6px 20px rgba(184, 134, 11, 0.3); }
+      .btn-outline {
+        padding: 10px 24px; border: 1.5px solid #B8860B; border-radius: 10px; cursor: pointer;
+        background: transparent; color: #B8860B; font-weight: 600; font-size: 0.9rem; transition: all 0.2s;
+      }
+      .btn-outline:hover { background: #B8860B; color: #fff; }
+
+      .hidden { display: none !important; }
+
+      /* Add dress form */
+      .form-section {
+        background: #fff; border-radius: 16px; padding: 28px; margin-bottom: 32px;
+        box-shadow: 0 4px 20px rgba(184, 134, 11, 0.06); border: 1px solid #F5E6C8;
+      }
+      .form-section h3 { font-family: 'Playfair Display', serif; font-size: 1.15rem; margin-bottom: 20px; padding-bottom: 12px; border-bottom: 1px solid #F5E6C8; }
+      .form-group { margin-bottom: 16px; }
+      .form-group label { display: block; font-size: 0.8rem; font-weight: 600; margin-bottom: 6px; }
+      .form-input {
+        width: 100%; padding: 10px 14px; border: 1.5px solid #F5E6C8; border-radius: 8px;
+        font-size: 0.9rem; background: #FFF8F0; outline: none; transition: border-color 0.2s;
+      }
+      .form-input:focus { border-color: #B8860B; }
+      .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+      .form-textarea { min-height: 80px; resize: vertical; }
+      .form-hint { font-size: 0.75rem; color: #999; margin-top: 4px; }
+      .form-actions { display: flex; gap: 10px; align-items: center; margin-top: 8px; }
+
+      .upload-area {
+        border: 2px dashed #F5E6C8; border-radius: 10px; padding: 24px; text-align: center;
+        cursor: pointer; transition: border-color 0.2s, background 0.2s;
+      }
+      .upload-area:hover { border-color: #B8860B; background: #FFF8F0; }
+      .upload-icon { font-size: 1.5rem; color: #B8860B; }
+      .upload-area p { font-size: 0.8rem; color: #999; margin-top: 6px; }
+      .image-preview { max-width: 160px; max-height: 160px; object-fit: cover; border-radius: 8px; margin-top: 8px; }
+      .file-input { display: none; }
+
+      .feedback { padding: 10px 14px; border-radius: 8px; font-size: 0.85rem; display: none; }
+      .feedback.success { background: #d4edda; color: #155724; display: block; }
+      .feedback.error { background: #f8d7da; color: #721c24; display: block; }
+
+      /* Dress list */
+      .dress-list-section h3 { font-family: 'Playfair Display', serif; font-size: 1.15rem; margin-bottom: 16px; }
+      .dress-item {
+        display: flex; align-items: center; gap: 14px; background: #fff;
+        border-radius: 10px; padding: 12px 16px; margin-bottom: 8px; border: 1px solid #F5E6C8;
+      }
+      .dress-img {
+        width: 52px; height: 52px; border-radius: 8px; object-fit: cover; background: #F5E6C8;
+        display: flex; align-items: center; justify-content: center; font-size: 0.7rem; color: #999; flex-shrink: 0;
+      }
+      .dress-info { flex: 1; min-width: 0; }
+      .dress-name { font-weight: 600; font-size: 0.9rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .dress-meta { font-size: 0.78rem; color: #999; }
+      .btn-delete { background: none; border: none; color: #c0392b; font-size: 0.8rem; cursor: pointer; white-space: nowrap; }
+      .btn-delete:hover { text-decoration: underline; }
+      .empty { text-align: center; padding: 40px 0; color: #999; }
+
+      @media (max-width: 600px) {
+        .form-row { grid-template-columns: 1fr; }
+        .heading { flex-direction: column; align-items: stretch; }
+        .heading .btn-gold { width: 100%; }
+        .dress-item { flex-wrap: wrap; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="header">
+      <div class="logo-sm">Ambreen's Attire</div>
+      <div class="header-right">
+        <span class="greeting" id="greeting">Hi, Admin</span>
+        <button id="logoutBtn" class="btn-text">Logout</button>
+      </div>
+    </div>
+
+    <div class="container">
+      <div class="heading">
+        <h2>Admin Dashboard</h2>
+        <button id="showAddBtn" class="btn-gold">+ Add Dress</button>
+      </div>
+
+      <!-- Add dress form -->
+      <div id="addSection" class="form-section hidden">
+        <h3>Add a New Dress</h3>
+        <form id="addForm">
+          <!-- Image -->
+          <div class="form-group">
+            <label>Dress Image</label>
+            <div class="upload-area" id="uploadArea">
+              <input type="file" id="dressImage" accept="image/*" class="file-input" />
+              <div class="upload-icon">+</div>
+              <p>Click or drag to upload image</p>
+            </div>
+            <img id="preview" class="image-preview hidden" />
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="dressName">Dress Name *</label>
+              <input type="text" id="dressName" class="form-input" placeholder="e.g. Blue Silver Wedding Gown" required />
+            </div>
+            <div class="form-group">
+              <label for="dressColour">Colour *</label>
+              <select id="dressColour" class="form-input" required>
+                <option value="">Select colour</option>
+                <option>Red</option><option>Blue</option><option>Green</option><option>Gold</option>
+                <option>Silver</option><option>Black</option><option>White</option><option>Pink</option>
+                <option>Purple</option><option>Orange</option><option>Maroon</option><option>Navy</option>
+                <option>Blush</option><option>Ivory</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="dressType">Dress Type *</label>
+              <select id="dressType" class="form-input" required>
+                <option value="">Select type</option>
+                <option>Lehenga</option><option>Gown</option><option>Saree</option><option>Salwar Suit</option>
+                <option>Anarkali</option><option>Sharara</option><option>Crop Top & Skirt</option><option>Indo-Western</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="dressOccasion">Occasion *</label>
+              <select id="dressOccasion" class="form-input" required>
+                <option value="">Select occasion</option>
+                <option>Wedding</option><option>Engagement</option><option>Party</option>
+                <option>Mehndi</option><option>Reception</option><option>Casual</option><option>Formal</option><option>Festival</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="dressEmbroidery">Embroidery</label>
+              <select id="dressEmbroidery" class="form-input">
+                <option value="">Select (optional)</option>
+                <option>Silver Embroidery</option><option>Gold Embroidery</option><option>Beadwork</option>
+                <option>Mirror Work</option><option>Thread Work</option><option>Heavy Embroidery</option>
+                <option>Light Embroidery</option><option>Stone Work</option><option>Zari Work</option><option>Sequins</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="dressLength">Length</label>
+              <select id="dressLength" class="form-input">
+                <option value="">Select (optional)</option>
+                <option>Short</option><option>Medium</option><option>Long</option>
+                <option>Floor-Length</option><option>Ankle-Length</option><option>Knee-Length</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="dressPrice">Price (CAD $)</label>
+            <input type="number" id="dressPrice" class="form-input" placeholder="0.00" min="0" step="0.01" />
+          </div>
+
+          <div class="form-group">
+            <label for="dressDescription">Description</label>
+            <textarea id="dressDescription" class="form-input form-textarea" placeholder="Describe the dress..." rows="3"></textarea>
+          </div>
+
+          <div class="form-group">
+            <label for="dressTags">Tags / Keywords</label>
+            <input type="text" id="dressTags" class="form-input" placeholder="e.g. bridal, silver, embroidered, elegant" />
+            <p class="form-hint">Separate with commas. These help the search find dresses.</p>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn-gold">Save Dress</button>
+            <button type="button" id="cancelBtn" class="btn-outline">Cancel</button>
+          </div>
+          <div id="feedback" class="feedback"></div>
+        </form>
+      </div>
+
+      <!-- Existing dresses -->
+      <div class="dress-list-section">
+        <h3>Current Dresses</h3>
+        <div id="dressList"></div>
+        <div id="emptyMsg" class="empty hidden">No dresses yet. Click "+ Add Dress" to get started!</div>
+      </div>
+    </div>
+
+    <script src="js/dashboard.js"></script>
+  </body>
+</html>

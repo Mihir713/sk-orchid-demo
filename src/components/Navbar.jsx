@@ -13,10 +13,8 @@ export default function Navbar() {
 
   const navLinks = [
     { name: 'Our Story', href: '#about' },
-    { name: 'Collections', href: '#collections' },
-    { name: 'Look Builder', href: '#look-builder' },
-    { name: 'Bridal Journey', href: '#timeline' },
-    { name: 'Visit Us', href: '#locations' },
+    { name: 'Dress Search', href: '#dress-search' },
+    { name: 'Look Builder', href: '/look-builder.html' },
     { name: 'Contact', href: '#contact' }
   ]
 

@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Calendar, ShoppingBag, Scissors, Sparkles, Heart, MapPin } from 'lucide-react'
+import { Calendar, ShoppingBag, Scissors, Sparkles, Heart, MapPin, ChevronUp, ChevronDown } from 'lucide-react'
 
 export default function WeddingTimeline() {
   const [activeStep, setActiveStep] = useState(0)
